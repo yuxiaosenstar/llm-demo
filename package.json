@@ -1,0 +1,13 @@
+{
+  "name": "llm-demo",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "ollama": "^0.6.3",
+    "tsx": "^4.23.12"
+  }
+}
