@@ -40,12 +40,12 @@ type Message = {
 
 const messages: Message[] = [{ role: 'user', content: "What is the temperature in New York?" }]
 console.log('用户输入', JSON.stringify({
-  model: 'llama3.2',
+  model: 'llama3.2:3b',
   messages,
   tools,
 }))
 const response = await ollama.chat({
-  model: 'llama3.2',
+  model: 'llama3.2:3b',
   messages,
   tools,
 })
@@ -68,6 +68,6 @@ if (response.message.tool_calls?.length) {
   messages.push({ role: 'tool', tool_name: call.function.name, content: result })
   console.log('agent输入:', { role: 'tool', tool_name: call.function.name, content: result })
   // generate the final response
-  const finalResponse = await ollama.chat({ model: 'llama3.2', messages, tools })
+  const finalResponse = await ollama.chat({ model: 'llama3.2:3b', messages, tools })
   console.log('大模型回复:', finalResponse.message)
 }
